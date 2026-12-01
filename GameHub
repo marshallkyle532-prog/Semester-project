@@ -3,90 +3,143 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Webflow Community | Cloneables</title>
+    <title>GameHub | Find Your Next Game</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="topbar">
       <nav class="navbar" aria-label="Main navigation">
         <div class="nav-left">
-          <a href="#" class="brand" aria-label="GameHub home">
+          <a href="index.html" class="brand" aria-label="GameHub home">
             <span class="brand-mark">W</span>
           </a>
           <ul class="nav-menu">
-            <li><a href="#">Product</a></li>
-            <li><a href="#">Marketplace</a></li>
-            <li><a href="#">Learn</a></li>
-            <li><a href="#">Resources</a></li>
+            <li><a href="index.html">Featured</a></li>
+            <li><a href="#games">Games</a></li>
+            <li><a href="osts.html">OSTs</a></li>
+            <li><a href="character-quiz.html">Quiz</a></li>
           </ul>
         </div>
 
         <div class="nav-actions">
           <a href="#" class="link-btn">Login</a>
-          <a href="#" class="link-btn">Contact Sales</a>
-          <a href="#" class="primary-btn">Get started <span>— it’s free</span></a>
+          <a href="index.html" class="primary-btn">Explore <span>— games</span></a>
         </div>
       </nav>
     </header>
 
     <main class="page-shell">
-      <div class="brand-badge">
-        <span class="brand-mark small">W</span>
-        <span>Made in Webflow</span>
-      </div>
-
       <section class="hero" aria-labelledby="hero-title">
         <h1 id="hero-title">
-          Discover <span class="accent">Random</span> websites
-          built by the <span class="accent">Webflow</span> community
+          Discover <span class="accent">games</span> from
+          every <span class="accent">genre</span>
         </h1>
 
         <p class="hero-copy">
-          Browse Random websites designed and built in Webflow by the community.
-          Open any site to see it live, or filter for cloneable sites and clone one
-          to start your own site. Looking for templates?
+          Search the GameHub collection to find action adventures, RPGs,
+          strategy games, farming sims, platformers, and more.
         </p>
 
-        <div class="search-wrap" role="search">
-          <span class="search-icon">⌕</span>
-          <input type="text" placeholder="Search" aria-label="Search websites" />
-        </div>
+        <form class="search-wrap" role="search" id="game-search-form">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            id="game-search"
+            type="search"
+            placeholder="Search games"
+            aria-label="Search games"
+            autocomplete="off"
+          />
+        </form>
+
+        <p id="search-status" class="search-status" aria-live="polite"></p>
 
         <div class="chip-row" aria-label="Filter categories">
-          <button class="chip active">All</button>
-          <button class="chip">Random</button>
-          <button class="chip">Animation</button>
-          <button class="chip">Interactions</button>
-          <button class="chip">CMS</button>
-          <button class="chip">Ecommerce</button>
-          <button class="chip">Portfolio</button>
+          <button class="chip active" type="button" data-category="all">All</button>
+          <button class="chip" type="button" data-category="action">Action</button>
+          <button class="chip" type="button" data-category="adventure">Adventure</button>
+          <button class="chip" type="button" data-category="rpg">RPG</button>
+          <button class="chip" type="button" data-category="strategy">Strategy</button>
+          <button class="chip" type="button" data-category="simulation">Simulation</button>
+          <button class="chip" type="button" data-category="platformer">Platformer</button>
         </div>
       </section>
 
-      <section class="explore" aria-labelledby="explore-title">
+      <section class="explore" id="games" aria-labelledby="explore-title">
         <div class="explore-header">
           <div>
-            <h2 id="explore-title">Get started with free random cloneables</h2>
-            <p>Jumpstart your project by cloning a free site from the Webflow community</p>
+            <h2 id="explore-title">Explore the GameHub collection</h2>
+            <p>Search by title or genre to find something new to play</p>
           </div>
-
-          <button class="sort-btn" type="button">Most liked</button>
         </div>
 
-        <div class="card-grid">
-          <article class="site-card pink">
-            <div class="site-thumb"></div>
+        <div class="card-grid" id="game-grid">
+          <article class="site-card game-card" data-category="action rpg" data-name="elden ring">
+            <div class="site-thumb"><span class="game-tag">Action RPG</span></div>
+            <h3>Elden Ring</h3>
           </article>
-
-          <article class="site-card dark">
-            <div class="site-thumb"></div>
+          <article class="site-card game-card" data-category="adventure" data-name="zelda tears of the kingdom">
+            <div class="site-thumb"><span class="game-tag">Adventure</span></div>
+            <h3>Zelda: Tears of the Kingdom</h3>
           </article>
-
-          <article class="site-card cream">
-            <div class="site-thumb"></div>
+          <article class="site-card game-card" data-category="strategy" data-name="factorio">
+            <div class="site-thumb"><span class="game-tag">Strategy</span></div>
+            <h3>Factorio</h3>
+          </article>
+          <article class="site-card game-card" data-category="simulation" data-name="stardew valley">
+            <div class="site-thumb"><span class="game-tag">Simulation</span></div>
+            <h3>Stardew Valley</h3>
+          </article>
+          <article class="site-card game-card" data-category="rpg" data-name="persona 5 royal">
+            <div class="site-thumb"><span class="game-tag">RPG</span></div>
+            <h3>Persona 5 Royal</h3>
+          </article>
+          <article class="site-card game-card" data-category="platformer" data-name="celeste">
+            <div class="site-thumb"><span class="game-tag">Platformer</span></div>
+            <h3>Celeste</h3>
           </article>
         </div>
       </section>
     </main>
+
+    <script>
+      const searchInput = document.getElementById("game-search");
+      const searchForm = document.getElementById("game-search-form");
+      const status = document.getElementById("search-status");
+      const cards = [...document.querySelectorAll(".game-card")];
+      const chips = [...document.querySelectorAll(".chip")];
+      let activeCategory = "all";
+
+      function filterGames() {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const name = card.dataset.name || "";
+          const categories = card.dataset.category || "";
+          const matchesSearch = name.includes(query) || card.textContent.toLowerCase().includes(query);
+          const matchesCategory = activeCategory === "all" || categories.includes(activeCategory);
+          const visible = matchesSearch && matchesCategory;
+
+          card.hidden = !visible;
+          if (visible) visibleCount += 1;
+        });
+
+        status.textContent = query || activeCategory !== "all"
+          ? `${visibleCount} game${visibleCount === 1 ? "" : "s"} found`
+          : "";
+      }
+
+      searchForm.addEventListener("submit", (event) => event.preventEvent?.());
+      searchInput.addEventListener("input", filterGames);
+
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          chips.forEach((item) => item.classList.remove("active"));
+          chip.classList.add("active");
+          activeCategory = chip.dataset.category;
+          filterGames();
+        });
+      });
+    </script>
   </body>
 </html>
