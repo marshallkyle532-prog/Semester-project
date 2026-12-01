@@ -5,14 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GameHub | Find Your Next Game</title>
     <link rel="stylesheet" href="styles.css" />
+    <style>
+      .search-wrap { display: flex; align-items: center; gap: 12px; }
+      .search-wrap input { flex: 1; min-width: 0; }
+      .search-status { min-height: 1.4em; color: var(--muted); }
+      .game-card { cursor: pointer; padding-bottom: 16px; }
+      .game-card h3 { margin: 12px 16px 0; }
+      .game-tag { display: inline-block; margin: 16px; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.88); color: var(--primary-dark); font-size: .8rem; font-weight: 700; }
+      .game-card[hidden] { display: none; }
+      .game-details { margin-top: 24px; padding: 24px; border-radius: 18px; background: rgba(255,255,255,.82); box-shadow: 0 12px 24px var(--shadow); }
+      .game-details[hidden] { display: none; }
+      .game-details h3 { margin-top: 0; }
+      .trailer-link { display: inline-block; margin-top: 8px; padding: 12px 18px; border-radius: 12px; background: linear-gradient(135deg,var(--primary),var(--primary-dark)); color: white; font-weight: 700; }
+      .trailer-note { color: var(--muted); font-size: .9rem; }
+    </style>
   </head>
   <body>
     <header class="topbar">
       <nav class="navbar" aria-label="Main navigation">
         <div class="nav-left">
-          <a href="index.html" class="brand" aria-label="GameHub home">
-            <span class="brand-mark">W</span>
-          </a>
+          <a href="index.html" class="brand" aria-label="GameHub home"><span class="brand-mark">W</span></a>
           <ul class="nav-menu">
             <li><a href="index.html">Featured</a></li>
             <li><a href="#games">Games</a></li>
@@ -20,7 +32,6 @@
             <li><a href="character-quiz.html">Quiz</a></li>
           </ul>
         </div>
-
         <div class="nav-actions">
           <a href="#" class="link-btn">Login</a>
           <a href="index.html" class="primary-btn">Explore <span>— games</span></a>
@@ -30,29 +41,13 @@
 
     <main class="page-shell">
       <section class="hero" aria-labelledby="hero-title">
-        <h1 id="hero-title">
-          Discover <span class="accent">games</span> from
-          every <span class="accent">genre</span>
-        </h1>
-
-        <p class="hero-copy">
-          Search the GameHub collection to find action adventures, RPGs,
-          strategy games, farming sims, platformers, and more.
-        </p>
-
+        <h1 id="hero-title">Discover <span class="accent">games</span> from every <span class="accent">genre</span></h1>
+        <p class="hero-copy">Search the GameHub collection to find action adventures, RPGs, strategy games, farming sims, platformers, and more.</p>
         <form class="search-wrap" role="search" id="game-search-form">
           <span class="search-icon" aria-hidden="true">⌕</span>
-          <input
-            id="game-search"
-            type="search"
-            placeholder="Search games"
-            aria-label="Search games"
-            autocomplete="off"
-          />
+          <input id="game-search" type="search" placeholder="Search games" aria-label="Search games" autocomplete="off" />
         </form>
-
         <p id="search-status" class="search-status" aria-live="polite"></p>
-
         <div class="chip-row" aria-label="Filter categories">
           <button class="chip active" type="button" data-category="all">All</button>
           <button class="chip" type="button" data-category="action">Action</button>
@@ -68,36 +63,35 @@
         <div class="explore-header">
           <div>
             <h2 id="explore-title">Explore the GameHub collection</h2>
-            <p>Search by title or genre to find something new to play</p>
+            <p>Search by title or genre, then select a game for its description and trailer.</p>
           </div>
         </div>
-
         <div class="card-grid" id="game-grid">
-          <article class="site-card game-card" data-category="action rpg" data-name="elden ring">
-            <div class="site-thumb"><span class="game-tag">Action RPG</span></div>
-            <h3>Elden Ring</h3>
+          <article class="site-card game-card" tabindex="0" data-category="action rpg" data-name="elden ring" data-description="Explore the Lands Between in this action RPG, uncovering its mysteries and taking on challenging enemies and bosses." data-trailer="Elden Ring official game trailer">
+            <div class="site-thumb"><span class="game-tag">Action RPG</span></div><h3>Elden Ring</h3>
           </article>
-          <article class="site-card game-card" data-category="adventure" data-name="zelda tears of the kingdom">
-            <div class="site-thumb"><span class="game-tag">Adventure</span></div>
-            <h3>Zelda: Tears of the Kingdom</h3>
+          <article class="site-card game-card" tabindex="0" data-category="adventure" data-name="zelda tears of the kingdom" data-description="Join Link on a vast adventure across Hyrule and the skies above, solving puzzles and building clever creations." data-trailer="The Legend of Zelda Tears of the Kingdom official trailer">
+            <div class="site-thumb"><span class="game-tag">Adventure</span></div><h3>Zelda: Tears of the Kingdom</h3>
           </article>
-          <article class="site-card game-card" data-category="strategy" data-name="factorio">
-            <div class="site-thumb"><span class="game-tag">Strategy</span></div>
-            <h3>Factorio</h3>
+          <article class="site-card game-card" tabindex="0" data-category="strategy" data-name="factorio" data-description="Build and automate a sprawling factory, gather resources, and optimize production as your operation grows." data-trailer="Factorio official trailer">
+            <div class="site-thumb"><span class="game-tag">Strategy</span></div><h3>Factorio</h3>
           </article>
-          <article class="site-card game-card" data-category="simulation" data-name="stardew valley">
-            <div class="site-thumb"><span class="game-tag">Simulation</span></div>
-            <h3>Stardew Valley</h3>
+          <article class="site-card game-card" tabindex="0" data-category="simulation" data-name="stardew valley" data-description="Leave the city behind, restore your grandfather’s farm, grow crops, meet the townspeople, and explore the valley." data-trailer="Stardew Valley official trailer">
+            <div class="site-thumb"><span class="game-tag">Simulation</span></div><h3>Stardew Valley</h3>
           </article>
-          <article class="site-card game-card" data-category="rpg" data-name="persona 5 royal">
-            <div class="site-thumb"><span class="game-tag">RPG</span></div>
-            <h3>Persona 5 Royal</h3>
+          <article class="site-card game-card" tabindex="0" data-category="rpg" data-name="persona 5 royal" data-description="Lead the Phantom Thieves in a stylish, story-rich RPG about changing the hearts of corrupt adults while balancing life in Tokyo." data-trailer="Persona 5 Royal official trailer">
+            <div class="site-thumb"><span class="game-tag">RPG</span></div><h3>Persona 5 Royal</h3>
           </article>
-          <article class="site-card game-card" data-category="platformer" data-name="celeste">
-            <div class="site-thumb"><span class="game-tag">Platformer</span></div>
-            <h3>Celeste</h3>
+          <article class="site-card game-card" tabindex="0" data-category="platformer" data-name="celeste" data-description="Help Madeline climb Celeste Mountain in a challenging precision platformer about perseverance and self-discovery." data-trailer="Celeste official game trailer">
+            <div class="site-thumb"><span class="game-tag">Platformer</span></div><h3>Celeste</h3>
           </article>
         </div>
+        <section id="game-details" class="game-details" aria-live="polite" aria-labelledby="details-title" hidden>
+          <h3 id="details-title"></h3>
+          <p id="details-description"></p>
+          <a id="trailer-link" class="trailer-link" target="_blank" rel="noopener noreferrer">Watch trailer</a>
+          <p class="trailer-note">Trailer opens on YouTube in a new tab.</p>
+        </section>
       </section>
     </main>
 
@@ -107,31 +101,44 @@
       const status = document.getElementById("search-status");
       const cards = [...document.querySelectorAll(".game-card")];
       const chips = [...document.querySelectorAll(".chip")];
+      const details = document.getElementById("game-details");
+      const detailsTitle = document.getElementById("details-title");
+      const detailsDescription = document.getElementById("details-description");
+      const trailerLink = document.getElementById("trailer-link");
       let activeCategory = "all";
+
+      function showDetails(card) {
+        detailsTitle.textContent = card.querySelector("h3").textContent;
+        detailsDescription.textContent = card.dataset.description;
+        trailerLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(card.dataset.trailer)}`;
+        details.hidden = false;
+      }
 
       function filterGames() {
         const query = searchInput.value.trim().toLowerCase();
-        let visibleCount = 0;
-
+        let visibleCards = [];
         cards.forEach((card) => {
-          const name = card.dataset.name || "";
-          const categories = card.dataset.category || "";
-          const matchesSearch = name.includes(query) || card.textContent.toLowerCase().includes(query);
-          const matchesCategory = activeCategory === "all" || categories.includes(activeCategory);
-          const visible = matchesSearch && matchesCategory;
-
-          card.hidden = !visible;
-          if (visible) visibleCount += 1;
+          const matchesSearch = card.dataset.name.includes(query) || card.textContent.toLowerCase().includes(query);
+          const matchesCategory = activeCategory === "all" || card.dataset.category.split(" ").includes(activeCategory);
+          card.hidden = !(matchesSearch && matchesCategory);
+          if (!card.hidden) visibleCards.push(card);
         });
-
-        status.textContent = query || activeCategory !== "all"
-          ? `${visibleCount} game${visibleCount === 1 ? "" : "s"} found`
-          : "";
+        status.textContent = query || activeCategory !== "all" ? `${visibleCards.length} game${visibleCards.length === 1 ? "" : "s"} found` : "";
+        if (visibleCards.length === 1 && query) showDetails(visibleCards[0]);
+        else if (detailsTitle.textContent && !visibleCards.some((card) => card.querySelector("h3").textContent === detailsTitle.textContent)) details.hidden = true;
       }
 
-      searchForm.addEventListener("submit", (event) => event.preventEvent?.());
+      searchForm.addEventListener("submit", (event) => event.preventDefault());
       searchInput.addEventListener("input", filterGames);
-
+      cards.forEach((card) => {
+        card.addEventListener("click", () => showDetails(card));
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            showDetails(card);
+          }
+        });
+      });
       chips.forEach((chip) => {
         chip.addEventListener("click", () => {
           chips.forEach((item) => item.classList.remove("active"));
