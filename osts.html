@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GameHub | OSTs</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .ost-search { display: flex; align-items: center; gap: 12px; max-width: 620px; margin: 0 0 12px; padding: 10px 16px; border: 1px solid rgba(37, 99, 235, .2); border-radius: 12px; background: rgba(255, 255, 255, .85); }
+    .ost-search span { color: #475569; font-size: 1.2rem; }
+    .ost-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; }
+    .ost-search input:focus-visible { outline: 2px solid #2563eb; outline-offset: 4px; }
+    .ost-search-status { min-height: 1.5em; color: #475569; }
+    .ost-card[hidden], .track-list li[hidden] { display: none; }
+  </style>
 </head>
 <body>
   <header>
@@ -46,7 +54,13 @@
         <h2 id="featured-title">OST picks</h2>
       </div>
 
-      <div class="ost-grid">
+      <form class="ost-search" role="search" id="ost-search-form">
+        <span aria-hidden="true">⌕</span>
+        <input id="ost-search" type="search" placeholder="Search soundtracks, games, or track names" aria-label="Search OSTs, games, or track names" autocomplete="off" />
+      </form>
+      <p id="ost-search-status" class="ost-search-status" aria-live="polite"></p>
+
+      <div class="ost-grid" id="ost-grid">
         <article class="ost-card">
           <div class="ost-art art-1">Persona 3 Reload</div>
           <div class="game-body">
@@ -140,6 +154,43 @@
     </div>
   </footer>
 
+  <script>
+    const ostSearch = document.getElementById("ost-search");
+    const ostCards = [...document.querySelectorAll(".ost-card")];
+    const trackItems = [...document.querySelectorAll(".track-list li")];
+    const searchStatus = document.getElementById("ost-search-status");
+
+    document.getElementById("ost-search-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+    });
+
+    ostSearch.addEventListener("input", () => {
+      const query = ostSearch.value.trim().toLowerCase();
+      let visibleCards = 0;
+      let visibleTracks = 0;
+
+      ostCards.forEach((card) => {
+        const matches = card.textContent.toLowerCase().includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCards += 1;
+      });
+
+      trackItems.forEach((track) => {
+        const matches = track.textContent.toLowerCase().includes(query);
+        track.hidden = !matches;
+        if (matches) visibleTracks += 1;
+      });
+
+      if (!query) {
+        searchStatus.textContent = "";
+      } else {
+        const resultCount = visibleCards + visibleTracks;
+        searchStatus.textContent = resultCount
+          ? `${visibleCards} soundtrack${visibleCards === 1 ? "" : "s"} and ${visibleTracks} track${visibleTracks === 1 ? "" : "s"} found.`
+          : "No soundtracks or tracks found. Try another search.";
+      }
+    });
+  </script>
   <script src="osts-script.js"></script>
 </body>
 </html>
