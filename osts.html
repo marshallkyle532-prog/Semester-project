@@ -3,194 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse game soundtracks and find a soundtrack by mood." />
   <title>GameHub | OSTs</title>
   <link rel="stylesheet" href="styles.css" />
   <style>
-    .ost-search { display: flex; align-items: center; gap: 12px; max-width: 620px; margin: 0 0 12px; padding: 10px 16px; border: 1px solid rgba(37, 99, 235, .2); border-radius: 12px; background: rgba(255, 255, 255, .85); }
-    .ost-search span { color: #475569; font-size: 1.2rem; }
-    .ost-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; }
-    .ost-search input:focus-visible { outline: 2px solid #2563eb; outline-offset: 4px; }
-    .ost-search-status { min-height: 1.5em; color: #475569; }
-    .ost-card[hidden], .track-list li[hidden] { display: none; }
+    .ost-search { display:flex; align-items:center; gap:12px; max-width:620px; padding:10px 16px; border:1px solid rgba(37,99,235,.2); border-radius:12px; background:white; }
+    .ost-search input { flex:1; min-width:0; border:0; outline:0; background:transparent; }.ost-search-status { min-height:1.5em; color:var(--muted); }.ost-card[hidden], .track-list li[hidden] { display:none; }
   </style>
 </head>
 <body>
-  <header>
-    <nav class="navbar" aria-label="Main navigation">
-      <a href="index.html" class="brand">GameHub</a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="#featured">Featured</a></li>
-        <li><a href="#playlist">Playlist</a></li>
-        <li><a href="../character-quiz.html">Quiz</a></li>
-      </ul>
-    </nav>
-  </header>
-
+  <header><nav class="navbar" aria-label="Main navigation"><a href="index.html" class="brand">GameHub</a><ul class="nav-links"><li><a href="index.html">Featured</a></li><li><a href="GameHub.html">Games</a></li><li><a href="osts.html" aria-current="page">OSTs</a></li><li><a href="character-quiz.html">Quiz</a></li></ul></nav></header>
   <main>
-    <section class="hero ost-hero" aria-labelledby="ost-title">
-      <div class="hero-copy">
-        <p class="eyebrow">Game OSTs</p>
-        <h1 id="ost-title">Favorite tracks for favorite games.</h1>
-        <p>From Persona 3 Reload to Deltarune, these soundtracks bring the atmosphere, emotion, and energy that make a game unforgettable.</p>
-        <div class="btn-row">
-          <a href="#featured" class="btn btn-primary">Browse OSTs</a>
-          <a href="index.html" class="btn btn-secondary">Back home</a>
-        </div>
-      </div>
-
-      <aside class="hero-panel">
-        <div class="spotlight-card">
-          <p class="label">Now playing</p>
-          <h2>Persona 5 Royal</h2>
-          <div class="stars">★★★★★</div>
-          <p>Bold, stylish, and unforgettable from start to finish.</p>
-        </div>
-      </aside>
-    </section>
-
-    <section id="featured" aria-labelledby="featured-title">
-      <div class="section-header">
-        <h2 id="featured-title">OST picks</h2>
-      </div>
-
-      <form class="ost-search" role="search" id="ost-search-form">
-        <span aria-hidden="true">⌕</span>
-        <input id="ost-search" type="search" placeholder="Search soundtracks, games, or track names" aria-label="Search OSTs, games, or track names" autocomplete="off" />
-      </form>
-      <p id="ost-search-status" class="ost-search-status" aria-live="polite"></p>
-
-      <div class="ost-grid" id="ost-grid">
-        <article class="ost-card">
-          <div class="ost-art art-1">Persona 3 Reload</div>
-          <div class="game-body">
-            <div class="game-meta">
-              <span class="tag">Night</span>
-              <span class="score">4.9</span>
-            </div>
-            <h3>Persona 3 Reload</h3>
-            <p>Dark, emotional, and perfectly late-night.</p>
-          </div>
-        </article>
-
-        <article class="ost-card">
-          <div class="ost-art art-2">Persona 5 Royal</div>
-          <div class="game-body">
-            <div class="game-meta">
-              <span class="tag">Style</span>
-              <span class="score">5.0</span>
-            </div>
-            <h3>Persona 5 Royal</h3>
-            <p>Big energy, big hooks, and a truly iconic vibe.</p>
-          </div>
-        </article>
-
-        <article class="ost-card">
-          <div class="ost-art art-3">Deltarune</div>
-          <div class="game-body">
-            <div class="game-meta">
-              <span class="tag">Dreamy</span>
-              <span class="score">4.8</span>
-            </div>
-            <h3>Deltarune</h3>
-            <p>Whimsical and heartfelt in all the best ways.</p>
-          </div>
-        </article>
-
-        <article class="ost-card">
-          <div class="ost-art art-4">Undertale</div>
-          <div class="game-body">
-            <div class="game-meta">
-              <span class="tag">Hopeful</span>
-              <span class="score">4.9</span>
-            </div>
-            <h3>Undertale</h3>
-            <p>Simple, sincere, and impossible to forget.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="playlist" aria-labelledby="playlist-title">
-      <div class="section-header">
-        <h2 id="playlist-title">Top tracks</h2>
-      </div>
-
-      <div class="playlist-panel">
-        <ul class="track-list">
-          <li><span class="track-name">Life Will Change</span><span class="track-meta">Persona 5 Royal</span><span class="track-time">2:41</span></li>
-          <li><span class="track-name">Mass Destruction</span><span class="track-meta">Persona 3 Reload</span><span class="track-time">2:35</span></li>
-          <li><span class="track-name">Rude Buster</span><span class="track-meta">Deltarune</span><span class="track-time">2:18</span></li>
-          <li><span class="track-name">Hopes and Dreams</span><span class="track-meta">Undertale</span><span class="track-time">1:58</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="recommendation-section" aria-labelledby="recommendation-title">
-      <div class="section-header">
-        <h2 id="recommendation-title">Find your soundtrack mood</h2>
-      </div>
-
-      <div class="recommendation-box">
-        <label for="mood-input">What vibe are you in right now?</label>
-        <div class="recommendation-controls">
-          <input id="mood-input" type="text" placeholder="Try: bold, dreamy, hopeful, or late-night" />
-          <button id="mood-button" type="button">Recommend</button>
-        </div>
-        <p id="mood-feedback" class="mood-feedback" aria-live="polite">Tell me your mood and I’ll pick a soundtrack for it.</p>
-      </div>
-    </section>
+    <section class="hero" aria-labelledby="ost-title"><div class="hero-copy"><p class="eyebrow">Game OSTs</p><h1 id="ost-title">Favorite tracks for favorite games.</h1><p>Explore memorable soundtracks from Persona, Deltarune, Undertale, and other games.</p><div class="btn-row"><a href="#featured" class="btn btn-primary">Browse OSTs</a><a href="index.html" class="btn btn-secondary">Back home</a></div></div><aside class="hero-panel"><div class="spotlight-card"><p class="label">Now playing</p><h2>Persona 5 Royal</h2><div class="stars" aria-label="Rated 5 out of 5">★★★★★</div><p>Bold, stylish, and unforgettable from start to finish.</p></div></aside></section>
+    <section id="featured" aria-labelledby="featured-title"><div class="section-header"><h2 id="featured-title">OST picks</h2></div><form class="ost-search" role="search" id="ost-search-form"><label for="ost-search" class="sr-only">Search soundtracks and tracks</label><span aria-hidden="true">⌕</span><input id="ost-search" type="search" placeholder="Search soundtracks, games, or track names" autocomplete="off" /></form><p id="ost-search-status" class="ost-search-status" aria-live="polite"></p><div class="ost-grid" id="ost-grid">
+      <article class="ost-card"><div class="ost-art art-1">Persona 3 Reload</div><div class="game-body"><div class="game-meta"><span class="tag">Night</span><span class="score">4.9</span></div><h3>Persona 3 Reload</h3><p>Dark, emotional, and perfectly late-night.</p></div></article>
+      <article class="ost-card"><div class="ost-art art-2">Persona 5 Royal</div><div class="game-body"><div class="game-meta"><span class="tag">Style</span><span class="score">5.0</span></div><h3>Persona 5 Royal</h3><p>Big energy, big hooks, and a truly iconic vibe.</p></div></article>
+      <article class="ost-card"><div class="ost-art art-3">Deltarune</div><div class="game-body"><div class="game-meta"><span class="tag">Dreamy</span><span class="score">4.8</span></div><h3>Deltarune</h3><p>Whimsical and heartfelt in all the best ways.</p></div></article>
+      <article class="ost-card"><div class="ost-art art-4">Undertale</div><div class="game-body"><div class="game-meta"><span class="tag">Hopeful</span><span class="score">4.9</span></div><h3>Undertale</h3><p>Simple, sincere, and impossible to forget.</p></div></article>
+    </div></section>
+    <section id="playlist" aria-labelledby="playlist-title"><div class="section-header"><h2 id="playlist-title">Top tracks</h2></div><div class="playlist-panel"><ul class="track-list"><li><span class="track-name">Life Will Change</span><span class="track-meta">Persona 5 Royal</span><span class="track-time">2:41</span></li><li><span class="track-name">Mass Destruction</span><span class="track-meta">Persona 3 Reload</span><span class="track-time">2:35</span></li><li><span class="track-name">Rude Buster</span><span class="track-meta">Deltarune</span><span class="track-time">2:18</span></li><li><span class="track-name">Hopes and Dreams</span><span class="track-meta">Undertale</span><span class="track-time">1:58</span></li></ul></div></section>
+    <section class="recommendation-section" aria-labelledby="recommendation-title"><div class="section-header"><h2 id="recommendation-title">Find your soundtrack mood</h2></div><div class="recommendation-box"><label for="mood-input">What vibe are you in right now?</label><div class="recommendation-controls"><input id="mood-input" type="text" placeholder="Try: bold, dreamy, hopeful, or late-night" /><button id="mood-button" type="button">Recommend</button></div><p id="mood-feedback" class="mood-feedback" aria-live="polite">Tell me your mood and I’ll pick a soundtrack for it.</p></div></section>
   </main>
-
-  <footer>
-    <div class="footer-wrap">
-      <p>© 2024 GameHub</p>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="#featured">Featured</a>
-        <a href="#playlist">Playlist</a>
-        <a href="../character-quiz.html">Quiz</a>
-      </div>
-    </div>
-  </footer>
-
+  <footer><div class="footer-wrap"><p>© 2026 GameHub</p><div class="footer-links"><a href="index.html">Home</a><a href="GameHub.html">Games</a><a href="character-quiz.html">Quiz</a></div></div></footer>
   <script>
-    const ostSearch = document.getElementById("ost-search");
-    const ostCards = [...document.querySelectorAll(".ost-card")];
-    const trackItems = [...document.querySelectorAll(".track-list li")];
-    const searchStatus = document.getElementById("ost-search-status");
-
-    document.getElementById("ost-search-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-    });
-
-    ostSearch.addEventListener("input", () => {
-      const query = ostSearch.value.trim().toLowerCase();
-      let visibleCards = 0;
-      let visibleTracks = 0;
-
-      ostCards.forEach((card) => {
-        const matches = card.textContent.toLowerCase().includes(query);
-        card.hidden = !matches;
-        if (matches) visibleCards += 1;
-      });
-
-      trackItems.forEach((track) => {
-        const matches = track.textContent.toLowerCase().includes(query);
-        track.hidden = !matches;
-        if (matches) visibleTracks += 1;
-      });
-
-      if (!query) {
-        searchStatus.textContent = "";
-      } else {
-        const resultCount = visibleCards + visibleTracks;
-        searchStatus.textContent = resultCount
-          ? `${visibleCards} soundtrack${visibleCards === 1 ? "" : "s"} and ${visibleTracks} track${visibleTracks === 1 ? "" : "s"} found.`
-          : "No soundtracks or tracks found. Try another search.";
-      }
-    });
+    const ostSearch=document.getElementById("ost-search"),ostCards=[...document.querySelectorAll(".ost-card")],trackItems=[...document.querySelectorAll(".track-list li")],searchStatus=document.getElementById("ost-search-status");
+    document.getElementById("ost-search-form").addEventListener("submit",event=>event.preventEvent());
+    ostSearch.addEventListener("input",()=>{const query=ostSearch.value.trim().toLowerCase();let cards=0,tracks=0;ostCards.forEach(card=>{const match=!query||card.textContent.toLowerCase().includes(query);card.hidden=!match;if(match)cards++});trackItems.forEach(track=>{const match=!query||track.textContent.toLowerCase().includes(query);track.hidden=!match;if(match)tracks++});searchStatus.textContent=!query?"":cards+tracks?`${cards} soundtrack${cards===1?"":"s"} and ${tracks} track${tracks===1?"":"s"} found.`:"No soundtracks or tracks found. Try another search."});
+    const moodInput=document.getElementById("mood-input"),moodFeedback=document.getElementById("mood-feedback");
+    document.getElementById("mood-button").addEventListener("click",()=>{const mood=moodInput.value.trim().toLowerCase();if(!mood){moodFeedback.className="mood-feedback warning";moodFeedback.textContent="Enter a mood such as bold, dreamy, hopeful, or late-night.";moodInput.focus();return;}let result="Undertale";if(/bold|stylish|energetic|confident/.test(mood))result="Persona 5 Royal";else if(/dark|night|emotional|mystery/.test(mood))result="Persona 3 Reload";else if(/dream|whim|playful|fantasy/.test(mood))result="Deltarune";else if(/hope|warm|simple|cozy/.test(mood))result="Undertale";moodFeedback.className="mood-feedback success";moodFeedback.textContent=`For a ${mood} mood, try ${result}.`;});
   </script>
-  <script src="osts-script.js"></script>
 </body>
 </html>
