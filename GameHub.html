@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Explore a hand-picked collection of games, filter by genre, and find current PC game deal information." />
+    <meta name="description" content="Explore a hand-picked collection of games, filter by genre, and find current PC deal information." />
     <title>GameHub | Find Your Next Game</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -53,22 +53,22 @@
           <p>Choose a game to read about it and see current PC deal information when available.</p>
         </div>
         <div class="card-grid" id="game-grid">
-          <button class="game-card" type="button" data-category="action rpg" data-name="elden ring" data-description="Explore the Lands Between in a challenging action RPG, uncovering its mysteries and forging your own path." data-trailer="Elden Ring official trailer">
+          <button class="game-card" type="button" data-category="action rpg" data-name="elden ring" data-description="Explore the Lands Between in a challenging action RPG, uncovering its mysteries and defeating formidable enemies.">
             <span class="game-tag">Action · RPG</span><strong>Elden Ring</strong><span class="card-description">A vast, mysterious fantasy world built for exploration and epic battles.</span>
           </button>
-          <button class="game-card" type="button" data-category="adventure" data-name="zelda tears of the kingdom" data-description="Join Link on a vast adventure across Hyrule and the skies above, using creative abilities to solve puzzles and face new dangers." data-trailer="The Legend of Zelda Tears of the Kingdom trailer">
+          <button class="game-card" type="button" data-category="adventure" data-name="zelda tears of the kingdom" data-description="Join Link on a vast adventure across Hyrule and the skies above, using creativity and clever abilities to solve puzzles and explore freely.">
             <span class="game-tag">Adventure</span><strong>The Legend of Zelda: Tears of the Kingdom</strong><span class="card-description">Explore Hyrule and the skies in an imaginative open-world adventure.</span>
           </button>
-          <button class="game-card" type="button" data-category="strategy" data-name="factorio" data-description="Build and automate a sprawling factory, gather resources, and optimize production while expanding across an alien world." data-trailer="Factorio official trailer">
+          <button class="game-card" type="button" data-category="strategy" data-name="factorio" data-description="Build and automate a sprawling factory, gather resources, and optimize production while defending against hostile creatures.">
             <span class="game-tag">Strategy</span><strong>Factorio</strong><span class="card-description">Design, build, and refine an ever-growing automated factory.</span>
           </button>
-          <button class="game-card" type="button" data-category="simulation" data-name="stardew valley" data-description="Leave the city behind, restore your grandfather’s farm, grow crops, meet the townspeople, and make the valley your own." data-trailer="Stardew Valley official trailer">
+          <button class="game-card" type="button" data-category="simulation" data-name="stardew valley" data-description="Leave the city behind, restore your grandfather's farm, grow crops, meet villagers, fish, mine, and shape a new life.">
             <span class="game-tag">Simulation</span><strong>Stardew Valley</strong><span class="card-description">Build a new life through farming, friendships, and small-town discoveries.</span>
           </button>
-          <button class="game-card" type="button" data-category="rpg" data-name="persona 5 royal" data-description="Lead the Phantom Thieves in a stylish, story-rich RPG about changing the hearts of corrupt adults." data-trailer="Persona 5 Royal official trailer">
+          <button class="game-card" type="button" data-category="rpg" data-name="persona 5 royal" data-description="Lead the Phantom Thieves in a stylish, story-rich RPG about changing corrupt hearts while balancing school and friendships.">
             <span class="game-tag">RPG</span><strong>Persona 5 Royal</strong><span class="card-description">Balance school life with a stylish, story-driven supernatural quest.</span>
           </button>
-          <button class="game-card" type="button" data-category="platformer" data-name="celeste" data-description="Help Madeline climb Celeste Mountain in a challenging precision platformer about perseverance and self-discovery." data-trailer="Celeste official trailer">
+          <button class="game-card" type="button" data-category="platformer" data-name="celeste" data-description="Help Madeline climb Celeste Mountain in a challenging precision platformer about perseverance, friendship, and self-discovery.">
             <span class="game-tag">Platformer</span><strong>Celeste</strong><span class="card-description">A precise mountain-climbing challenge with a heartfelt story.</span>
           </button>
         </div>
@@ -138,10 +138,12 @@
 
       function showDetails(card) {
         const requestId = ++currentSelection;
+        const title = card.querySelector("strong").textContent;
         cards.forEach((item) => item.setAttribute("aria-pressed", String(item === card)));
-        detailsTitle.textContent = card.querySelector("strong").textContent;
+        detailsTitle.textContent = title;
         detailsDescription.textContent = card.dataset.description;
-        trailerLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(card.dataset.trailer)}`;
+        trailerLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${title} official trailer`)}`;
+        trailerLink.textContent = `Search YouTube for the ${title} trailer`;
         details.hidden = false;
         loadPriceInfo(card.dataset.name, requestId);
       }
